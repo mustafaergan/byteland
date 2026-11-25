@@ -1,38 +1,69 @@
-### Byteland
+# Byteland
 
-* Initially, each city is an independent State. The process of integration is divided into steps.
+"Byteland" algoritma sorusunun Java çözümü: ağaç biçiminde yollarla bağlı şehirlerin en az kaç adımda tek bir
+devlette birleşebileceğini hesaplar. Graf yapısı ve eşleştirme mantığı elle yazılmıştır, JUnit testleri vardır.
 
-* At each step, due to the limited number of diplomatic envoys available, a State can only be involved in a unification process with at most one other state. At each step two States can unite to form a new State, but only if there exists a road directly connecting some two cities of the uniting States.
+> **Not:** Bu depo 2017 yılında örnek amaçlı yazıldı ve artık güncellenmiyor.
 
-* The unification process is considered to be complete when all the cities belong to the same, global State.
+## Problem
 
-The Mayors have asked you to arrange a schedule for the diplomatic talks, so that unification can be completed in as few steps as possible. Can you handle this delicate task?
+- Başlangıçta her şehir bağımsız bir devlettir; birleşme adım adım ilerler.
+- Diplomatik elçi sayısı sınırlı olduğu için bir devlet her adımda en fazla bir başka devletle birleşmeye
+  katılabilir. İki devlet ancak aralarında doğrudan yol bulunan iki şehirleri varsa birleşebilir.
+- Bütün şehirler tek bir devlete ait olduğunda birleşme tamamlanır.
+- Amaç, birleşmeyi olabildiğince az adımda bitirecek bir görüşme takvimi kurmaktır.
 
-Input:
-The first line contains t, the number of test cases (less than 1000). The descriptions of t test cases follow.
-Each test case contains the description of the cities of Byteland, given in two lines. The first line contains a single integer k, representing the number of cities in Byteland (2 < = k < = 600); we assume that the cities are numbered 0,...,k-1. The second line contains exactly k-1 integers, and the ith integer having a value of p represents a road connecting cities having numbers i+1 and p in Byteland.
+**Girdi:** İlk satırda test sayısı `t` (1000'den az). Her test iki satırdır: önce şehir sayısı `k`
+(2 ≤ k ≤ 600, şehirler 0..k-1 numaralı), sonra tam olarak `k-1` sayı. `i`. sayının değeri `p` ise `i+1` ile `p`
+numaralı şehirler arasında yol vardır.
 
-Output:
-For each test case, output a separate line containing one number, equal to the minimum number of steps required to perform the unification.
+**Çıktı:** Her test için birleşmenin en az kaç adımda tamamlanacağını gösteren tek bir sayı.
 
-	Example
-	Input:
-	3
-	
-	4
-	0 1 2
-	
-	8
-	0 1 2 0 0 3 3
-	
-	9
-	0 1 1 1 1 0 2 2
-	
-	Output:
-	2
-	4
-	5
-	
-### How To Work
-The project is a maven project which you can import into any ide(ecilpse,netbeans etc.) 
-Run the App.java class that is under the com.mustafaergan.byteland package and the above input data are entered.
+Örnek girdi:
+
+```
+3
+4
+0 1 2
+8
+0 1 2 0 0 3 3
+9
+0 1 1 1 1 0 2 2
+```
+
+Beklenen çıktı:
+
+```
+2
+4
+5
+```
+
+## İçerik
+
+| Yol | Ne yapar |
+|---|---|
+| `src/main/java/.../App.java` | Girdiyi konsoldan okur, her test için sonucu yazdırır |
+| `src/main/java/.../graph/` | `Graph`, `Vertex`, `Edge` sınıfları |
+| `src/main/java/.../matching/EdmondsMaximumMatching.java` | Adım sayısını hesaplayan sınıf |
+| `src/test/java/...` | JUnit testleri (`ByteLandSuitTest` hepsini birlikte çalıştırır) |
+
+## Teknolojiler
+
+- Java, Maven
+- JUnit 4.12 (yalnızca testler için)
+
+## Çalıştırma
+
+Proje bir Maven projesidir; Eclipse, NetBeans ya da IntelliJ IDEA'ya içe aktarılabilir.
+`com.mustafaergan.byteland.App` sınıfını çalıştırıp yukarıdaki örnek girdiyi konsola yazın. Program her satırı
+ayrı okuduğu için girdide boş satır bırakmayın.
+
+Testleri komut satırından çalıştırmak için:
+
+```bash
+mvn test
+```
+
+`pom.xml` içinde Java sürümü belirtilmediğinden yeni JDK'larda derleme hata verirse sürümü komutta verin:
+`mvn test -Dmaven.compiler.source=8 -Dmaven.compiler.target=8`.
