@@ -51,7 +51,7 @@ Beklenen çıktı:
 ## Teknolojiler
 
 - Java, Maven
-- JUnit 4.12 (yalnızca testler için)
+- JUnit 4.13.2 (yalnızca testler için)
 
 ## Çalıştırma
 
